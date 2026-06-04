@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Letter</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ffd6e7,#ffc3dc);
+}
+
+.container{
+    position:relative;
+    width:340px;
+    height:650px;
+}
+
+.main-heart{
+    position:absolute;
+    top:50px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:42px;
+    animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:translateX(-50%) scale(1);}
+    50%{transform:translateX(-50%) scale(1.25);}
+    100%{transform:translateX(-50%) scale(1);}
+}
+
+/* ===== THƯ ===== */
+
+.letter{
+    position:fixed;
+
+    width:340px;
+    max-width:90vw;
+
+    height:180px;
+    max-height:80vh;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,120px) scale(0.8);
+
+    background:white;
+    border-radius:14px;
+
+    overflow:hidden;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.18);
+
+    opacity:0;
+
+    z-index:100;
+
+    transition:
+        transform 1.2s ease,
+        opacity .4s ease,
+        height 1s ease;
+}
+
+.fold-line{
+    position:absolute;
+    width:100%;
+    height:2px;
+    top:50%;
+    background:#d8d8d8;
+    z-index:5;
+    transition:.8s ease;
+}
+
+.letter-content{
+    padding:22px;
+    opacity:0;
+    transition:opacity .6s ease;
+    height:100%;
+    overflow-y:auto;
+}
+
+.letter h2{
+    color:#ff4f88;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.letter p{
+    font-size:17px;
+    line-height:1.7;
+}
+
+/* ===== PHONG BÌ ===== */
+
+.envelope{
+    position:absolute;
+    width:320px;
+    height:220px;
+    left:10px;
+    top:330px;
+    cursor:pointer;
+}
+
+.back{
+    position:absolute;
+    width:320px;
+    height:200px;
+    background:#f6a6c6;
+    border-radius:10px;
+    z-index:2;
+}
+
+.front{
+    position:absolute;
+    width:0;
+    height:0;
+
+    border-left:160px solid #f29cbc;
+    border-right:160px solid #f29cbc;
+    border-bottom:100px solid #f29cbc;
+    border-top:100px solid transparent;
+
+    z-index:3;
+}
+
+.flap{
+    position:absolute;
+
+    width:0;
+    height:0;
+
+    border-left:160px solid transparent;
+    border-right:160px solid transparent;
+    border-top:110px solid #ffc7dc;
+
+    transform-origin:top center;
+    transition:1s ease;
+
+    z-index:5;
+}
+
+/* ===== MỞ THƯ ===== */
+
+.open .flap{
+    transform:rotateX(180deg);
+}
+
+.show-letter .letter{
+    opacity:1;
+    height:500px;
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.show-letter .letter-content{
+    opacity:1;
+    transition-delay:.9s;
+}
+
+.show-letter .fold-line{
+    opacity:0;
+}
+
+/* ===== TIM BAY ===== */
+
+.floating-heart{
+    position:absolute;
+    bottom:-40px;
+    animation:floatUp 5s linear forwards;
+    pointer-events:none;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-900px);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+
+    <div class="main-heart">❤️</div>
+
+    <div class="letter">
+
+        <div class="fold-line"></div>
+
+        <div class="letter-content">
+
+            <h2>Love Letter 💌</h2>
+
+            <p><b>Happy Birthday em iu ❤️</b></p>
+
+            <br>
+
+            <p>
+                Hôm nay là một ngày đặc biệt của một người đặc biệt. Chính là
+				bé iu của tui. Chúc em tuổi mới vui vẻ, xing gái. Cảm ơn em vì
+				vẫn luôn yêu thương anh sau những lần cãi vã. Tui hứa sẽ ngày 
+				càng iu thương embe nhiều hơn vì đã "log in" vào cuộc đời tui
+				và làm mọi thứ trở nên ấm áp, dễ thương hơn từng chút một. 
+            </p>
+
+            <br>
+
+            <p>
+                Sinh nhật thì phải chill, có bánh, có quà, có ảnh đẹp, có tui
+				dắt đi chơi.
+            </p>
+
+            <br>
+
+            <p>
+                Chúc mừng sinh nhật người tui iu nhấc trên đời
+            </p>
+
+            <br>
+
+            <p>
+                Yêu em 3000 ❤️
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="envelope" onclick="openLetter()">
+
+        <div class="flap"></div>
+
+        <div class="back"></div>
+
+        <div class="front"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+let opened = false;
+
+function openLetter(){
+
+    if(opened) return;
+
+    opened = true;
+
+    document
+        .getElementById("box")
+        .classList.add("open");
+
+    setTimeout(() => {
+
+        document
+            .getElementById("box")
+            .classList.add("show-letter");
+
+    }, 500);
+}
+
+/* Tim bay */
+
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+
+    heart.innerHTML = "❤️";
+
+    heart.style.left =
+        Math.random() * window.innerWidth + "px";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
